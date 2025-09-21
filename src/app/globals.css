@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+/* Custom responsive utilities */
+@media (max-width: 640px) {
+    .min-h-screen {
+        min-height: 100vh;
+        padding: 1rem;
+    }
+}
+
+/* Smooth transitions for better UX */
+* {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Focus states for accessibility */
+input:focus,
+button:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
