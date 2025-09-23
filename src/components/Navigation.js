@@ -1,9 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import { useAuth } from '../contexts/AuthContext';
 
-export default function Navigation({ user = null }) {
+export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { user, signOut } = useAuth();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -50,10 +52,13 @@ export default function Navigation({ user = null }) {
               {user ? (
                 <div className="flex items-center space-x-4">
                   <span className="text-sm text-gray-700">
-                    Welcome, {user.name || user.email}
+                    Welcome back, {user.user_metadata?.full_name || user.email?.split('@')[0] || 'User'}
                   </span>
-                  <button className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors">
-                    Logout
+                  <button 
+                    onClick={signOut}
+                    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors"
+                  >
+                    Sign Out
                   </button>
                 </div>
               ) : (
@@ -147,10 +152,13 @@ export default function Navigation({ user = null }) {
             {user ? (
               <div className="space-y-2">
                 <div className="px-3 py-2 text-sm text-gray-700">
-                  Welcome, {user.name || user.email}
+                  Welcome back, {user.user_metadata?.full_name || user.email?.split('@')[0] || 'User'}
                 </div>
-                <button className="w-full text-left bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-md text-base font-medium">
-                  Logout
+                <button 
+                  onClick={signOut}
+                  className="w-full text-left bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-md text-base font-medium"
+                >
+                  Sign Out
                 </button>
               </div>
             ) : (
