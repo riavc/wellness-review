@@ -7,7 +7,9 @@ export default async function Home() {
   const supabase = createServerClient(); // fetch server side
   const { data: modalities, error } = await supabase
     .from("therapy_modalities")
-    .select("*");
+    // .select("*");
+    .select("id, name, slug, description, category") // fetch only limited fields
+    .order("name");
 
   if (error) {
     console.error("Error fetching:", error);
